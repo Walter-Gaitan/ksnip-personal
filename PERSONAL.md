@@ -1,0 +1,55 @@
+# Personal fork notes
+
+This is a personal fork of [ksnip/ksnip](https://github.com/ksnip/ksnip), used as a free PicPick replacement on Windows.
+All credit for ksnip goes to its original authors; this fork only changes a few defaults and adds a Windows build script.
+
+## Changes from upstream
+
+| Change | Where |
+|---|---|
+| Selection capture is **Ctrl+Alt+S** | `src/backend/config/Config.cpp` |
+| Full screen **Ctrl+PrintScreen**, active window **Alt+PrintScreen**, last region **Shift+PrintScreen** | `src/backend/config/Config.cpp` |
+| Starts hidden in the tray | `src/backend/config/Config.cpp` |
+| Portable: settings saved to `ksnip\ksnip.ini` next to `ksnip.exe` instead of the registry | `src/main.cpp` |
+| Yellow highlight box is the default tool | `libraries/kImageAnnotator` (fork) |
+| Editor shortcuts: **H** highlight box, **N** number, **A** arrow (Text Arrow moved to J) | `libraries/kImageAnnotator` (fork) |
+
+The editor changes live in a fork of [ksnip/kImageAnnotator](https://github.com/ksnip/kImageAnnotator) on its `personal` branch, linked here as the `libraries/kImageAnnotator` submodule (relative URL `../kImageAnnotator.git`, so it resolves to the fork under the same GitHub account). `libraries/kColorPicker` is unchanged upstream.
+
+## Portable version
+
+Fully portable: nothing is installed and nothing is written to the Windows registry.
+
+- **The whole program is the `app` folder** (about 34 MB) that `build-windows.cmd` produces. Copy it to a USB drive, OneDrive or another PC and run `ksnip.exe`.
+- **Settings travel with it** in `app\ksnip\ksnip.ini`. The file appears the first time a setting is saved.
+- **No prerequisites on the other PC.** The Qt and Visual C++ runtime DLLs are inside the folder.
+- **Start with Windows** (optional): Win+R, `shell:startup`, and put a shortcut to `ksnip.exe` there.
+- **Imgur upload** would also need the OpenSSL DLLs, which aren't included. Capture, edit, save and copy work without them.
+
+## Build (Windows)
+
+One-time setup: Visual Studio 2022 Build Tools (C++ workload), Python, then:
+
+```powershell
+python -m pip install --user aqtinstall cmake ninja
+python -m aqt install-qt windows desktop 5.15.2 win64_msvc2019_64 --outputdir C:\Qt
+```
+
+Clone with submodules and build:
+
+```powershell
+git clone --recurse-submodules <this repo URL>
+cd ksnip
+.\build-windows.cmd
+```
+
+The portable app ends up in `app\`.
+
+## Updating from upstream
+
+```powershell
+git fetch upstream
+git rebase upstream/master
+```
+
+Do the same inside `libraries\kImageAnnotator` (its `personal` branch), then commit the new submodule pointer here.

@@ -1,3 +1,5 @@
+> **Personal fork** of [ksnip/ksnip](https://github.com/ksnip/ksnip) with a few changed defaults (Ctrl+Alt+S capture, tray start, portable settings, highlight box as the default tool) and a Windows build script. See [PERSONAL.md](PERSONAL.md). Everything else is the original ksnip.
+
 # [ksnip](http://ksnip.org/) 
 [![Linux build status][github-linux-badge]][github-linux-url] [![Windows build status][github-windows-badge]][github-windows-url] [![MacOS build status][github-macos-badge]][github-macos-url] [![GitHub commits (since latest release)][gh-comm-since-badge]][gh-comm-since-url]  
 [![Translation status][weblate-badge]][weblate-url] [![GitHub total downloads][gh-dl-badge]][gh-dl-url] [![SourceForge total downloads][sf-dt-badge]][sf-dt-badge-url] [![Discord][discord-badge]][discord-badge-url]

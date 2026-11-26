@@ -85,3 +85,6 @@ perf.data*
 
 # Source archive packed by `snapcraft cleanbuild` before pushing to the LXD container
 /*_source.tar.bz2
+
+# personal fork: portable app output
+app/
