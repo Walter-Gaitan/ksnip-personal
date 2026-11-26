@@ -663,7 +663,7 @@ QFont Config::defaultToolFont(Tools tool)
 
 Tools Config::defaultToolType()
 {
-	return Tools::Pen;
+	return Tools::MarkerRect;   // yellow highlight box is the most-used tool
 }
 
 int Config::defaultObfuscateFactor()
