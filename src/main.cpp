@@ -22,6 +22,8 @@
 #pragma comment(linker, "/SUBSYSTEM:windows /ENTRY:mainCRTStartup")
 #endif
 
+#include <QSettings>
+
 #include "BuildConfig.h"
 #include "src/bootstrapper/BootstrapperFactory.h"
 #include "src/logging/LogOutputHandler.h"
@@ -40,6 +42,10 @@ int main(int argc, char** argv)
     app.setApplicationName(QLatin1String("ksnip"));
     app.setApplicationVersion(QLatin1String(KSNIP_VERSION));
     app.setDesktopFileName(QLatin1String("org.ksnip.ksnip.desktop"));
+
+    // Portable: keep all settings in <exe folder>\ksnip\ksnip.ini instead of the registry
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::applicationDirPath());
 
     auto dependencyInjector = new DependencyInjector;
 	DependencyInjectorBootstrapper::BootstrapCore(dependencyInjector);
