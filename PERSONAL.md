@@ -12,6 +12,7 @@ All credit for ksnip goes to its original authors; this fork only changes a few 
 | Starts hidden in the tray | `src/backend/config/Config.cpp` |
 | Portable: settings saved to `ksnip\ksnip.ini` next to `ksnip.exe` instead of the registry | `src/main.cpp` |
 | Yellow highlight box is the default tool | `libraries/kImageAnnotator` (fork) |
+| New **Rounded Rectangle** tool, shortcut **Q** (next to Rectangle in the toolbar) | `libraries/kImageAnnotator` (fork) |
 | Editor shortcuts: **H** highlight box, **N** number, **A** arrow (Text Arrow moved to J) | `libraries/kImageAnnotator` (fork) |
 
 The editor changes live in a fork of [ksnip/kImageAnnotator](https://github.com/ksnip/kImageAnnotator) on its `personal` branch, linked here as the `libraries/kImageAnnotator` submodule (relative URL `../kImageAnnotator.git`, so it resolves to the fork under the same GitHub account). `libraries/kColorPicker` is unchanged upstream.
