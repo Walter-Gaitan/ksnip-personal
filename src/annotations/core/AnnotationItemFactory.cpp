@@ -126,6 +126,9 @@ AbstractAnnotationItem *AnnotationItemFactory::createItem(const QPointF &initPos
 		case Tools::Rect:
 			newItem = new AnnotationRect(initPosition, properties);
 			break;
+		case Tools::RoundedRect:
+			newItem = new AnnotationRoundedRect(initPosition, properties);
+			break;
 		case Tools::Arrow:
 			newItem = new AnnotationArrow(initPosition, properties);
 			break;
@@ -198,6 +201,9 @@ AbstractAnnotationItem *AnnotationItemFactory::cloneItem(const AbstractAnnotatio
 			break;
 		case Tools::Rect:
 			newItem = new AnnotationRect(*(dynamic_cast<const AnnotationRect *>(item)));
+			break;
+		case Tools::RoundedRect:
+			newItem = new AnnotationRoundedRect(*(dynamic_cast<const AnnotationRoundedRect *>(item)));
 			break;
 		case Tools::Arrow:
 			newItem = new AnnotationArrow(*(dynamic_cast<const AnnotationArrow *>(item)));

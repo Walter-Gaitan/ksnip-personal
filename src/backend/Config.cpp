@@ -41,6 +41,7 @@ Config::Config(const QSharedPointer<ISettings> &settings) :
 		Tools::Arrow,
 		Tools::DoubleArrow,
 		Tools::Rect,
+		Tools::RoundedRect,
 		Tools::Ellipse,
 		Tools::Number,
 		Tools::NumberPointer,
@@ -682,6 +683,7 @@ bool Config::defaultShadowEnabled(Tools tool)
 		case Tools::Arrow:
 		case Tools::DoubleArrow:
 		case Tools::Rect:
+		case Tools::RoundedRect:
 		case Tools::Ellipse:
 		case Tools::Sticker:
 		case Tools::Text:

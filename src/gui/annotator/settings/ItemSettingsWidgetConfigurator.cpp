@@ -229,6 +229,7 @@ void ItemSettingsWidgetConfigurator::updateVisibility() const
 			break;
 		case Tools::Ellipse:
 		case Tools::Rect:
+		case Tools::RoundedRect:
 			setColorWidgetVisible(true);
 			setTextColorWidgetVisible(false);
 			setWidthWidgetVisible(true);

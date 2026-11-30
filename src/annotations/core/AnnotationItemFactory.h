@@ -33,6 +33,7 @@
 #include "src/annotations/items/AnnotationArrow.h"
 #include "src/annotations/items/AnnotationDoubleArrow.h"
 #include "src/annotations/items/AnnotationRect.h"
+#include "src/annotations/items/AnnotationRoundedRect.h"
 #include "src/annotations/items/AnnotationEllipse.h"
 #include "src/annotations/items/AnnotationNumber.h"
 #include "src/annotations/items/AnnotationNumberPointer.h"

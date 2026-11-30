@@ -105,6 +105,8 @@ void ToolPicker::initGui()
 	menu = new QMenu(this);
 	action = createAction(tr("Rectangle"), IconLoader::load(QLatin1String("rect.svg")), Qt::Key_R, Tools::Rect);
 	menu->addAction(action);
+	action = createAction(tr("Rounded Rectangle"), IconLoader::load(QLatin1String("roundedRect.svg")), Qt::Key_Q, Tools::RoundedRect);
+	menu->addAction(action);
 	action = createAction(tr("Ellipse"), IconLoader::load(QLatin1String("ellipse.svg")), Qt::Key_E, Tools::Ellipse);
 	menu->addAction(action);
 	createButton(menu);
