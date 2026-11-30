@@ -11,11 +11,11 @@ All credit for ksnip goes to its original authors; this fork only changes a few 
 | Full screen **Ctrl+PrintScreen**, active window **Alt+PrintScreen**, last region **Shift+PrintScreen** | `src/backend/config/Config.cpp` |
 | Starts hidden in the tray | `src/backend/config/Config.cpp` |
 | Portable: settings saved to `ksnip\ksnip.ini` next to `ksnip.exe` instead of the registry | `src/main.cpp` |
-| Yellow highlight box is the default tool | `libraries/kImageAnnotator` (fork) |
-| New **Rounded Rectangle** tool, shortcut **Q** (next to Rectangle in the toolbar) | `libraries/kImageAnnotator` (fork) |
-| Editor shortcuts: **H** highlight box, **N** number, **A** arrow (Text Arrow moved to J) | `libraries/kImageAnnotator` (fork) |
+| Yellow highlight box is the default tool | `kimageannotator` branch |
+| New **Rounded Rectangle** tool, shortcut **Q** (next to Rectangle in the toolbar) | `kimageannotator` branch |
+| Editor shortcuts: **H** highlight box, **N** number, **A** arrow (Text Arrow moved to J) | `kimageannotator` branch |
 
-The editor changes live in a fork of [ksnip/kImageAnnotator](https://github.com/ksnip/kImageAnnotator) on its `personal` branch, linked here as the `libraries/kImageAnnotator` submodule (relative URL `../kImageAnnotator.git`, so it resolves to the fork under the same GitHub account). `libraries/kColorPicker` is unchanged upstream.
+The editor changes are made to [ksnip/kImageAnnotator](https://github.com/ksnip/kImageAnnotator) (original history kept) and stored in this same repository on the **`kimageannotator`** branch. That branch is linked here as the `libraries/kImageAnnotator` submodule (relative URL `../ksnip-personal.git`), so everything builds from this one repo. `libraries/kColorPicker` is unchanged upstream.
 
 ## Download
 
@@ -58,4 +58,4 @@ git fetch upstream
 git rebase upstream/master
 ```
 
-Do the same inside `libraries\kImageAnnotator` (its `personal` branch), then commit the new submodule pointer here.
+Do the same inside `libraries\kImageAnnotator` (local branch `personal`, pushed here as `kimageannotator`), push it with `git push origin personal:kimageannotator`, then commit the new submodule pointer here.

@@ -1,7 +1,7 @@
 [submodule "libraries/kImageAnnotator"]
 	path = libraries/kImageAnnotator
-	url = ../kImageAnnotator.git
-	branch = personal
+	url = ../ksnip-personal.git
+	branch = kimageannotator
 [submodule "libraries/kColorPicker"]
 	path = libraries/kColorPicker
 	url = https://github.com/ksnip/kColorPicker.git
