@@ -16,6 +16,11 @@ All credit for ksnip goes to its original authors; this fork only changes a few 
 
 The editor changes live in a fork of [ksnip/kImageAnnotator](https://github.com/ksnip/kImageAnnotator) on its `personal` branch, linked here as the `libraries/kImageAnnotator` submodule (relative URL `../kImageAnnotator.git`, so it resolves to the fork under the same GitHub account). `libraries/kColorPicker` is unchanged upstream.
 
+## Download
+
+Every push to `main` builds the portable app on GitHub and publishes it as the **Portable build (latest main)** release:
+**Releases → `ksnip-portable-windows.zip`**. Unzip it anywhere and run `ksnip.exe`.
+
 ## Portable version
 
 Fully portable: nothing is installed and nothing is written to the Windows registry.
