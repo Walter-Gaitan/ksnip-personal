@@ -209,6 +209,26 @@ void MainWindow::resizeToContent()
 	}
 	mMainLayout->setSizeConstraint(QLayout::SetMinAndMaxSize);
 	setMinimumSize(minimumSizeHint()); // Workaround for issue #588
+	fitToScreenAndCenter();
+}
+
+void MainWindow::fitToScreenAndCenter()
+{
+	// Personal fork: never open larger than 70% of the screen, and always centered on it
+	auto screen = QGuiApplication::screenAt(frameGeometry().center());
+	if (screen == nullptr) {
+		screen = QGuiApplication::primaryScreen();
+	}
+	auto available = screen->availableGeometry();
+	auto maxSize = QSize(qRound(available.width() * 0.7), qRound(available.height() * 0.7));
+
+	if (width() > maxSize.width() || height() > maxSize.height()) {
+		setMinimumSize(minimumSizeHint().boundedTo(maxSize));
+		resize(size().boundedTo(maxSize));
+	}
+
+	auto frame = frameGeometry();
+	move(available.center() - QPoint(frame.width() / 2, frame.height() / 2));
 }
 
 bool MainWindow::isWindowMaximized()

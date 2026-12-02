@@ -9,6 +9,7 @@ All credit for ksnip goes to its original authors; this fork only changes a few 
 |---|---|
 | Selection capture is **Ctrl+Alt+S** | `src/backend/config/Config.cpp` |
 | Full screen **Ctrl+PrintScreen**, active window **Alt+PrintScreen**, last region **Shift+PrintScreen** | `src/backend/config/Config.cpp` |
+| Editor window opens centered and at most 70% of the screen, even for full-screen captures | `src/gui/MainWindow.cpp` |
 | Starts hidden in the tray | `src/backend/config/Config.cpp` |
 | Portable: settings saved to `ksnip\ksnip.ini` next to `ksnip.exe` instead of the registry | `src/main.cpp` |
 | Yellow highlight box is the default tool | `kimageannotator` branch |

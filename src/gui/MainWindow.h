@@ -172,6 +172,7 @@ private slots:
     void showScaleDialog();
     void showRotateDialog();
 	void setPosition();
+	void fitToScreenAndCenter();
 	void handleGuiStartup();
 	void saveClicked();
 	void saveAsClicked();
