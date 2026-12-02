@@ -214,13 +214,14 @@ void MainWindow::resizeToContent()
 
 void MainWindow::fitToScreenAndCenter()
 {
-	// Personal fork: never open larger than 70% of the screen, and always centered on it
+	// Personal fork: never open larger than the configured share of the screen (default 70%), centered on it
 	auto screen = QGuiApplication::screenAt(frameGeometry().center());
 	if (screen == nullptr) {
 		screen = QGuiApplication::primaryScreen();
 	}
 	auto available = screen->availableGeometry();
-	auto maxSize = QSize(qRound(available.width() * 0.7), qRound(available.height() * 0.7));
+	auto share = mConfig->maxWindowSizePercent() / 100.0;
+	auto maxSize = QSize(qRound(available.width() * share), qRound(available.height() * share));
 
 	if (width() > maxSize.width() || height() > maxSize.height()) {
 		setMinimumSize(minimumSizeHint().boundedTo(maxSize));

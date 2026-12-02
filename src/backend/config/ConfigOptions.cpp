@@ -89,6 +89,11 @@ QString ConfigOptions::resizeToContentDelayString()
 	return applicationSectionString() + QLatin1String("ResizeToContentDelay");
 }
 
+QString ConfigOptions::maxWindowSizePercentString()
+{
+	return applicationSectionString() + QLatin1String("MaxWindowSizePercent");
+}
+
 QString ConfigOptions::overwriteFileEnabledString()
 {
 	return applicationSectionString() + QLatin1String("OverwriteFileEnabled");

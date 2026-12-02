@@ -38,6 +38,8 @@ ApplicationSettings::ApplicationSettings(const QSharedPointer<IConfig> &config, 
     mBrowseButton(new QPushButton(this)),
 	mApplicationStyleCombobox(new QComboBox(this)),
 	mResizeToContentDelaySpinBox(new CustomSpinBox(0, 1000, this)),
+	mMaxWindowSizeLabel(new QLabel(this)),
+	mMaxWindowSizeSpinBox(new CustomSpinBox(30, 100, this)),
 	mLayout(new QGridLayout)
 {
 	Q_ASSERT(mConfig != nullptr);
@@ -85,6 +87,13 @@ void ApplicationSettings::initGui()
 	mResizeToContentDelaySpinBox->setToolTip(mResizeToContentDelayLabel->toolTip());
 	mResizeToContentDelaySpinBox->setSingleStep(10);
 
+	mMaxWindowSizeLabel->setText(tr("Maximum window size") + QLatin1String(":"));
+	mMaxWindowSizeLabel->setToolTip(tr("The Main Window never opens larger than this share of the screen\n"
+	                                   "and is centered on the screen after each new capture."));
+	mMaxWindowSizeSpinBox->setSuffix(QLatin1String("% of screen"));
+	mMaxWindowSizeSpinBox->setToolTip(mMaxWindowSizeLabel->toolTip());
+	mMaxWindowSizeSpinBox->setSingleStep(5);
+
 	connect(mUseTabsCheckbox, &QCheckBox::stateChanged, this, &ApplicationSettings::useTabsChanged);
 
 	mApplicationStyleLabel->setText(tr("Application Style") + QLatin1String(":"));
@@ -117,6 +126,8 @@ void ApplicationSettings::initGui()
 	mLayout->setRowMinimumHeight(9, 15);
 	mLayout->addWidget(mResizeToContentDelayLabel, 10, 0, 1, 2);
 	mLayout->addWidget(mResizeToContentDelaySpinBox, 10, 2, Qt::AlignLeft);
+	mLayout->addWidget(mMaxWindowSizeLabel, 11, 0, 1, 2);
+	mLayout->addWidget(mMaxWindowSizeSpinBox, 11, 2, Qt::AlignLeft);
 	mLayout->setRowMinimumHeight(11, 15);
 	mLayout->addWidget(mApplicationStyleLabel, 12, 0, 1, 2);
 	mLayout->addWidget(mApplicationStyleCombobox, 12, 2, Qt::AlignLeft);
@@ -141,6 +152,7 @@ void ApplicationSettings::loadConfig()
 	mAutoResizeToContentCheckBox->setChecked(mConfig->autoResizeToContent());
 	mEnableDebugging->setChecked(mConfig->isDebugEnabled());
 	mResizeToContentDelaySpinBox->setValue(mConfig->resizeToContentDelay());
+	mMaxWindowSizeSpinBox->setValue(mConfig->maxWindowSizePercent());
 	mApplicationStyleCombobox->setCurrentText(mConfig->applicationStyle());
     mTempDirectoryLineEdit->setText(mConfig->tempDirectory());
 
@@ -159,6 +171,7 @@ void ApplicationSettings::saveSettings()
 	mConfig->setAutoResizeToContent(mAutoResizeToContentCheckBox->isChecked());
 	mConfig->setIsDebugEnabled(mEnableDebugging->isChecked());
 	mConfig->setResizeToContentDelay(mResizeToContentDelaySpinBox->value());
+	mConfig->setMaxWindowSizePercent(mMaxWindowSizeSpinBox->value());
 	mConfig->setApplicationStyle(mApplicationStyleCombobox->currentText());
     mConfig->setTempDirectory(mTempDirectoryLineEdit->displayText());
 }

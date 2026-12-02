@@ -49,6 +49,8 @@ public:
 
 	MOCK_METHOD(int, resizeToContentDelay, (), (const, override));
 	MOCK_METHOD(void, setResizeToContentDelay, (int ms), (override));
+	MOCK_METHOD(int, maxWindowSizePercent, (), (const, override));
+	MOCK_METHOD(void, setMaxWindowSizePercent, (int percent), (override));
 
 	MOCK_METHOD(bool, overwriteFile, (), (const, override));
 	MOCK_METHOD(void, setOverwriteFile, (bool enabled), (override));

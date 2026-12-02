@@ -60,6 +60,8 @@ private:
     QPushButton *mBrowseButton;
 	QComboBox *mApplicationStyleCombobox;
 	CustomSpinBox *mResizeToContentDelaySpinBox;
+	QLabel *mMaxWindowSizeLabel;
+	CustomSpinBox *mMaxWindowSizeSpinBox;
 	QGridLayout *mLayout;
 	QSharedPointer<IConfig> mConfig;
     QSharedPointer<IFileDialogService> mFileDialogService;

@@ -119,6 +119,19 @@ void Config::setResizeToContentDelay(int ms)
 	saveValue(ConfigOptions::resizeToContentDelayString(), ms);
 }
 
+int Config::maxWindowSizePercent() const
+{
+	return qBound(30, loadValue(ConfigOptions::maxWindowSizePercentString(), 70).toInt(), 100);
+}
+
+void Config::setMaxWindowSizePercent(int percent)
+{
+	if (maxWindowSizePercent() == percent) {
+		return;
+	}
+	saveValue(ConfigOptions::maxWindowSizePercentString(), qBound(30, percent, 100));
+}
+
 bool Config::overwriteFile() const
 {
 	return loadValue(ConfigOptions::overwriteFileEnabledString(), false).toBool();

@@ -64,6 +64,8 @@ public:
 
 	int resizeToContentDelay() const override;
 	void setResizeToContentDelay(int ms) override;
+	int maxWindowSizePercent() const override;
+	void setMaxWindowSizePercent(int percent) override;
 
 	bool overwriteFile() const override;
 	void setOverwriteFile(bool enabled) override;

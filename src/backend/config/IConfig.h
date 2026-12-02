@@ -59,6 +59,8 @@ public:
 
 	virtual int resizeToContentDelay() const = 0;
 	virtual void setResizeToContentDelay(int ms) = 0;
+	virtual int maxWindowSizePercent() const = 0;
+	virtual void setMaxWindowSizePercent(int percent) = 0;
 
 	virtual bool overwriteFile() const = 0;
 	virtual void setOverwriteFile(bool enabled) = 0;
